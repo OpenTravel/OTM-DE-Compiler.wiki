@@ -156,7 +156,7 @@ for any liability incurred by, or claims asserted against, such Contributor by r
 accepting any such warranty or additional liability.
 
 
-###OpenTravel Model Copyright 2013 OpenTravel Alliance, Inc.
+**OpenTravel Model Copyright 2013 OpenTravel Alliance, Inc.**
 
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
 except in compliance with the License.
