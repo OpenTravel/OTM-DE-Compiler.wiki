@@ -1,0 +1,2 @@
+## Functional Overview
+The OTM compiler, at its heart, is a transformation and validation engine.  When loading models, the raw file content of each library is transformed into components of the OTM meta-model (see next section).  Once a model has been loaded, it is validated to check for warnings and/or errors.  Finally, the model is again transformed into the desired output content and format during code generation.
