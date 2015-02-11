@@ -44,6 +44,9 @@ In addition to the components already described, a number of interfaces in the O
 * **Versioned** – Versioned entities can operate within the versioning subsystem to define major, minor, and patch versions of the entity.
 * **ExampleOwner** – Example owners can define one or more context-sensitive examples for the item.
 * **EquivalentOwner** – Equivalent owners can define one or more context-sensitive equivalencies for the item.  Equivalents are typically used to describe the relationship of the item to definitions contained in other models and/or external standards (e.g. the name of a database column where an attribute is stored).
+
 The following table describes which of the above behaviors are assigned to each of the OTM model entities:
+
+![Table 1: Cross-Cutting Behaviors of OTM Model Entities](https://github.com/OpenTravel/OTM-DE-Docs/blob/master/wiki-images/otm-de-compiler/dg-table1.png)
 
 *Next Topic: [Compiler Subsystems](Compiler-Subsystems)*
