@@ -53,5 +53,5 @@ The following table describes which of the above behaviors are assigned to each 
 
 ![Table 1: Cross-Cutting Behaviors of OTM Model Entities](https://github.com/OpenTravel/OTM-DE-Docs/blob/master/wiki-images/otm-de-compiler/dg-table1.png)
 
+*[Back to Top](#)*  
 *Next Topic: [Compiler Subsystems](Compiler-Subsystems)*
-*[Back to Top](#)*
