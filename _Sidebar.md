@@ -6,7 +6,7 @@
     * [Maven Plugin](Maven-Plugin)
     * [Command-Line Interface](Command-Line-Interface)
 * **[Developer Documentation](Developer-Documentation)**
-    * [Functional Components](Functional-Components)
+    * [Functional Overview](Functional-Overview)
     * [Build Instructions](Build-Instructions)
     * [Workspace Setup](Workspace-Setup)
     * [Contribution Procedures](Contribution-Procedures)
