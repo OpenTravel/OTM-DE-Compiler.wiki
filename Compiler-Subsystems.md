@@ -8,7 +8,7 @@ The Inversion of Control (IoC) subsystem provides an abstraction layer between t
 In addition to simply providing a Spring application context framework, the IoC subsystem provides the fundamental framework for extending the OTM compiler.  Under this scheme, externally packaged code can specify additional application context entries that either enhance or override the entries provided by the generic open-source implementation of the OTM compiler.  Chapter 6 of this document provides additional information on the various ways of extending the OTM compiler.
 
 ### Transformation Subsystem
-Since the OTM compiler is essentially a transformation engine, the transformation subsystem can be thought of as its heart.  ObjectTransformer classes are registered in the IoC application context file(s) and instantiated by the TransformerFactory.  During processing of an object graph, transformers can access a shared information set in the form of an ObjectTransformerContext.
+Since the OTM compiler is essentially a transformation engine, the transformation subsystem can be thought of as its heart.  `ObjectTransformer` classes are registered in the IoC application context file(s) and instantiated by the `TransformerFactory`.  During processing of an object graph, transformers can access a shared information set in the form of an `ObjectTransformerContext`.
 
 ![Figure 4: Object Transformer Class Design](https://github.com/OpenTravel/OTM-DE-Docs/blob/master/wiki-images/otm-de-compiler/dg-figure4.png)
 
