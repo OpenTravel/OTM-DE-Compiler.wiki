@@ -56,3 +56,85 @@ The steps of the library saving process are as follows:
 1. **Transform OTM Meta-Model to JAXB** – During this step, the contents of the OTM meta-model are transformed to the JAXB objects that will be used to marshal the information into the required file format.
 1. **Save OTM File Contents** – The contents of the JAXB objects created during the previous steps are marshalled to the specified output file on the local file system.
 1. **Cleanup** – If an error occurs during either of the two previous steps, the target output file is deleted and the backup file (assuming one was created during step #2) is renamed to its original filename.  If the save operation was successful, the backup file may be deleted (this is an optional configuration setting for the saver).
+
+### Repository Subsystem
+The repository subsystem allows the compiler to interact with local and remote OTM repositories.  Each OTM compiler run-time environment maintains a local repository where local copies of remotely accessible OTM libraries are stored.  Local repositories are also capable of maintaining managed copies of libraries.
+
+![Figure 7: OTM Repository Subsystem Class Model](https://github.com/OpenTravel/OTM-DE-Docs/blob/master/wiki-images/otm-de-compiler/dg-figure7.png)
+
+The principle component classes of the repository subsystem are:
+* **Project Manager** – The project manage is the principle component used to load, save, and manage OTM projects and their associated project item contents.
+* **Project** – A project is a collection of project items that are grouped together for working purposes.  Projects should be considered windows or filters onto an OTM TLModel; they are not members of the OTM model per-se, but they can specify groupings of related libraries even if those libraries do not contain any formal dependencies.
+* **Project Item** – Project items are wrappers for OTM libraries (and XSD libraries) that provide an indication of where the item is stored.  Additionally, project items contain a state that indicates how the item is managed within the OTM environment.  The valid project item states are:
+    * *Unmanaged* – The library is not managed in an OTM repository, but is stored directly on the local file system.
+    * *Managed Unlocked* – The library is managed by a remote OTM repository and is not locked for editing.
+    * *Managed Locked* – The library is managed by a remote OTM repository and is locked for editing (typically by another user).
+    * *Managed Work-In-Process* – The library is managed by a remote OTM repository and is locked for editing by the current user in the local work environment.
+* **Repository Item** – Repository items are project items that are managed by a remote OTM repository.  Repository items cannot, by definition, be assigned the ‘Unmanaged’ project item state.
+* **Repository** – Provides access to OTM libraries that are managed in the local OTM repository or a remote repository.  The operations that are supported for OTM repositories include:
+    * *List Namespaces* – A number of methods exist for returning the namespaces that are known and managed by the repository.
+    * *List Items* – Lists all repository items assigned to a particular namespace
+    * *Search* – Performs a free-text search of the repository and returns matching items
+    * *Get Item* – Returns a specific repository item
+    * *Get Version History* – Returns all versions of a particular repository item
+    * *Get User Authorization* – Returns the current user’s access to a specified namespace in the repository
+    * *Create/Delete Root Namespace* – Administrator function to create or delete root (top-level) namespaces in the repository
+    * *Create/Delete Namespace* – Creates or deletes a namespace in the repository; new namespaces must be under an existing root namespace
+    * *Publish* – Publishes a new item (library) to the repository
+    * *Lock* – Locks a repository item for editing
+    * *Commit* – Commits local edits to the repository (only applies to locked items)
+    * *Unlock* – Unlocks a repository item after edits are complete; includes an option to commit or abandon recent edits
+    * *Promote* – Changes the status of a repository item from DRAFT to FINAL
+    * *Demote* – Administrator function that changes the status of a repository item from FINAL to DRAFT
+    * *Recalculate CRC* – Administrator function that recalculates the CRC for a FINAL repository item (typically needed if any manual edits were performed on a library)
+    * *Delete* – Administrator function that deletes an item from the repository
+* **Remote Repository** – Remote repositories provide standard access to OTM repositories with addition functions that enable remote access.
+* **Repository Manager** – The repository manager is the principle component that should be utilized to access OTM libraries that are managed in a local or remote OTM repository.  It also provides a number of functions that manage the list of know remote repositories and the login credentials used to access them.  When locally owned and managed libraries are loaded or modified, the repository manager accesses those items on the local file system.  When a remotely-managed library is accessed, the requested action is dispatched to the remote OTM repository via a RESTful web service call.
+
+### Integrity-Checker (IC) Subsystem
+The integrity-checker (IC) subsystem is an optional set of routines intended to protect the integrity of an OTM model during editing in an interactive application environment.  The IC routines are implemented as event listeners that respond to model events, making updates to the model when necessary.  In usage scenarios where the OTM model is not being edited (e.g. command-line or maven build invocations), the IC functions can be omitted by simply not registering the listener with the TLModel instance.
+
+The integrity-checker listeners include the following functions:
+* **Context Management Functions**
+    * *Context Changed/Deleted* – When a TLContext is modified or deleted from a library, the contents of that library are scanned for referenced to that context.  If any are found, the references are modified or deleted as required.
+    * *Library Member Added* – When a new member is added to a library, its examples and equivalents are scanned.  If they refer to a context that does not yet exist in the library, a new context is added automatically.
+    * *Context Referrer Added/Changed* – Same as the ‘Library Member Added’ function, but focused on lower-level model components (e.g. examples and equivalents).
+* **Entity Removal** – When a library or individual named entity is removed from the model, references to that entity (or all contained entities, in the case of al library) are deleted from the remainder of the model.
+* **Name Changes** – When the name of an entity is modified, the model is scanned and any named referenced to that entity are updated.
+* **Prefix Changes** – When the prefix used to reference an imported namespace is modified, all references to that namespace within the library are updated accordingly.
+* **Import/Include Management** – As new references are defined (or deleted) between objects within an OTM model, the list of imports and includes for the owning library are scanned to ensure that all dependencies can be properly resolved during subsequent loads of the model.
+
+### Code Generation Subsystem
+The code generation subsystem is easily the largest and most complex of any of the compiler’s subsystems.  Its primary function is to convert valid OTM models into some other form of useful output.  By default, the OTM compiler is capable of generating three principle types of output (although it can be extended to generate more):
+* **XML Schemas** – Most of the named entity components available in the OTM model have direct representations in the XML schema language.
+* **WSDL** – OTM services and operations are used to construct web service descriptor (WSDL) documents.
+* **Example XML** – Example values defined in the OTM model are used to generate example XML documents for most of the named entity components available in the OTM model.
+Despite the breadth of functionality available in this subsystem, the basic design of OTM code generators is relatively straightforward:
+
+![Figure 8: OTM Code Generation Class Design](https://github.com/OpenTravel/OTM-DE-Docs/blob/master/wiki-images/otm-de-compiler/dg-figure8.png)
+
+The main components of the code generation subsystem are:
+* **Code Generator Factory** – Used to instantiate individual code generators that will render an OTM component into a particular output file format
+* **Code Generator** – Interface used to specify the API contract required for all OTM code generators.  Each code generator is responsible for rendering a specific type of OTM model component into a particular output file format.
+* **Code Generation Context** – Encapsulates all compilation options and any other shared data that is required during the code generation process
+* **Code Generation Filter** – In many compilation scenarios, not all OTM artifacts will require code generation (e.g. trimmed XML schemas).  The code generation filter is an optional component that can specify which artifacts should be included and omitted from the build.  The absence of a filter indicates that the entire OTM model should be processed.
+* **Code Generation Filename Builder** – A number of compilation tasks require the same contents for generated output files, but with different naming conventions for the files themselves.  The filename builder is responsible for assigning the name of the output file created by a code generator.  Most code generators implement a default filename builder, but that default can be overridden if required.
+* **Abstract CodeGen Transformer** – It is common for OTM code generators to leverage the transformation subsystem to convert OTM model entities into an object format that is more compatible with the target output file format (e.g. JAXB objects).  To assist with the transformer development, this abstract base class was created for all code generation transformers.
+
+### Task Subsystem
+As mentioned in the previous section, each code generator that is implemented for the OTM compiler is responsible for generating exactly one type of output file.  In many cases, however, it is necessary to generate multiple different file types during a single compilation cycle.  It is the responsibility of the task subsystem to collate all of the available compilation options and to orchestrate the generation of each individual file type.
+
+![Figure 9: Task Subsystem Class Design](https://github.com/OpenTravel/OTM-DE-Docs/blob/master/wiki-images/otm-de-compiler/dg-figure9.png)
+
+As shown in Figure 9 above, the class design of the task subsystem is relatively straightforward.  The task options interface(s) provide information about the various compiler options that are available, and the task itself orchestrates the execution of the required code generator(s).  To assist with standardizing the loading and validation of the OTM model, the AbstractCompilerTask class has been provided.
+
+### Version Subsystem
+The purpose of the compiler’s version subsystem is to implement and enforce the rules and specifications of OTM versioning scheme.  Although most versioning components are not part of the core OTM meta-model model, they do provide a number of helper functions that application developers can use to automate many tasks related to version management.
+
+The primary components of the version subsystem are:
+* **Version Scheme** – Provides a number of string manipulation functions related to version numbering schemes, including the ability to encode and decode version numbers in a namespace URI.  The OTM compiler comes with a default “OTA2” versioning scheme, although it is extensible to support other numbering methods.
+* **Version Comparator** – Provides a useful comparison function for version identifier strings, allowing versioned model components to be compared and/or sorted.
+* **Version Helpers** – Helper classes are provided to assist with complex tasks related to major, minor, and patch versions.  Some of these tasks include:
+    * *New Library Version* – Construction of a new version of an OTM library from an existing version
+    * *Version Roll-Ups* – When a new major or minor version is created, any changes made in previous revisions are rolled-up an incorporated into the new version.  For minor versions, only patch versions are rolled up.  For new major versions, both minors and patches from the previous major version are rolled up.
+    * *Version Chain Retrieval* – For any given library or library member, all previous versions of the item can be retrieved in sorted order according to their version identifiers.
