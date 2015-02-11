@@ -32,7 +32,7 @@ In addition to any transformation-specific data that is required, the context pr
 *[Back To Top](#)*
 
 ### Event Subsystem
-In addition to its purpose of providing code generation support for OTM models, the OTM compiler also provides a number of synchronization utilities used to maintain, manipulate, and protect the integrity of an OTM model within an editor application.  In order to more efficiently support these mechanisms, all OTM meta-model components (see chapter 3.1) emit events when any aspect of that component has been modified.  Listeners for these events can be registered with the TLModel instance that owns the components being modified.
+In addition to its purpose of providing code generation support for OTM models, the OTM compiler also provides a number of synchronization utilities used to maintain, manipulate, and protect the integrity of an OTM model within an editor application.  In order to more efficiently support these mechanisms, all OTM meta-model components (see chapter 3.1) emit events when any aspect of that component has been modified.  Listeners for these events can be registered with the `TLModel` instance that owns the components being modified.
 
 *[Back To Top](#)*
 
@@ -42,33 +42,33 @@ In numerous places throughout the OTM compiler it is necessary to traverse and p
 ![Figure 5: Navigation & Visitor Class Design](https://github.com/OpenTravel/OTM-DE-Docs/blob/master/wiki-images/otm-de-compiler/dg-figure5.png)
 
 The two principle methods of supported navigation styles are:
-* **Model Navigation** – The elements of the OTM model are traversed in a top-down fashion starting with the top-level TLModel instance, and iterating through each member library (with the exception of the built-ins) and its members.
-* **Dependency Navigation** – All member elements of a single TLLibrary are navigated.  Each time a reference to another OTM entity is encountered (e.g. the simple type assigned to an attribute or an OTM business object extension) that dependency is recursively navigated.  The navigator maintains a collection of all visited items to ensure that no single element is traversed more than once.
+* **Model Navigation** – The elements of the OTM model are traversed in a top-down fashion starting with the top-level `TLModel` instance, and iterating through each member library (with the exception of the built-ins) and its members.
+* **Dependency Navigation** – All member elements of a single `TLLibrary` are navigated.  Each time a reference to another OTM entity is encountered (e.g. the simple type assigned to an attribute or an OTM business object extension) that dependency is recursively navigated.  The navigator maintains a collection of all visited items to ensure that no single element is traversed more than once.
 
 *[Back To Top](#)*
 
 ### Validation Subsystem
-The validation subsystem provides a mechanism for ensuring that a TLModel instance conforms to the business rule specifications that are required for all valid OTM models.  Like the transformation subsystem, implementations of the generic Validator class are registered with the application context of the IoC subsystem and access via a ValidatorFactory.  Validators also have access to a ValidationContext that provides access to shared data as well as the ValidationFactory that created the instance.  This allows validation processing to be handled recursively, with each validator focused on checking conformance of a particular OTM model component.
+The validation subsystem provides a mechanism for ensuring that a `TLModel` instance conforms to the business rule specifications that are required for all valid OTM models.  Like the transformation subsystem, implementations of the generic `Validator` class are registered with the application context of the IoC subsystem and access via a `ValidatorFactory`.  `Validators` also have access to a ValidationContext that provides access to shared data as well as the `ValidationFactory` that created the instance.  This allows validation processing to be handled recursively, with each validator focused on checking conformance of a particular OTM model component.
 
 ![Figure 6: Validation Subsystem Class Design](https://github.com/OpenTravel/OTM-DE-Docs/blob/master/wiki-images/otm-de-compiler/dg-figure6.png)
 
-In addition to the Validators themselves, the validator subsystem provides a ValidationFindings class for reporting errors and warnings.  This simple component maintains a complete list of all errors and warnings that have been detected during validation.  This allows the OTM compiler to report a comprehensive list of all findings, rather than simply abandoning the validation checks when the first error is detected.
-As a convenience, this subsystem also provides a ValidationBuilder that simplifies the process of constructing individual ValidationFinding instances.  It also provides a large number of common validation checks that can be leveraged by Validator implementations that inspect the details of OTM model components.
+In addition to the `Validators` themselves, the validator subsystem provides a `ValidationFindings` class for reporting errors and warnings.  This simple component maintains a complete list of all errors and warnings that have been detected during validation.  This allows the OTM compiler to report a comprehensive list of all findings, rather than simply abandoning the validation checks when the first error is detected.
+As a convenience, this subsystem also provides a `ValidationBuilder` that simplifies the process of constructing individual `ValidationFinding` instances.  It also provides a large number of common validation checks that can be leveraged by `Validator` implementations that inspect the details of OTM model components.
 
 *[Back To Top](#)*
 
 ###Loader Subsystem
-The loader subsystem is responsible for loading the contents of one or more OTM data files into memory as an OTM meta-model instance.  Libraries can be loaded into a new TLModel instance or appended to the contents of an existing model.  The loading process consists of the following steps:
+The loader subsystem is responsible for loading the contents of one or more OTM data files into memory as an OTM meta-model instance.  Libraries can be loaded into a new `TLModel` instance or appended to the contents of an existing model.  The loading process consists of the following steps:
 
 1. **JAXB Content Loading** - Load the contents of a single OTM library or legacy XML schema into memory as a collection of JAXB objects.  If an OTM project (.otp) file is specified, each of the project’s libraries (and/or legacy schemas) is loaded during this step.  In some cases, libraries may need to be downloaded from a remote OTM repository prior to loading the file contents into memory.
 1. **Resolution of Imports and Includes** – For each OTM library and legacy XML schema that was loaded during the previous step, the import and include declarations are examined.  Any dependent libraries that are identified are also loaded.  This cycle continues until all dependencies have been identified.
 1. **Transformation to OTM Meta-Model Components** – Once the contents of all OTM libraries and/or XML schemas have been loaded into memory, they are transformed into their corresponding OTM meta-model components.
-1. **Resolution of OTM Component References** – After the transformation of the OTM meta-model, all named references to other OTM entities are resolved.  For example, an attribute whose type is specified as ‘xsd:string’ is updated to include an actual Java object reference to the built-in library member whose qualified name is ‘xsd:string’.
+1. **Resolution of OTM Component References** – After the transformation of the OTM meta-model, all named references to other OTM entities are resolved.  For example, an attribute whose type is specified as `xsd:string` is updated to include an actual Java object reference to the built-in library member whose qualified name is `xsd:string`.
 1. **Validation** – After all other loading tasks have been completed, the final model is validated so that the loader can report any errors and warnings that exist within the newly-loaded model.
 
 There are two principle loader components that are responsible for performing the steps described above:
 * **Model Loader** – The model loader is responsible for orchestrating the steps of the loading process as described above.
-* **Module Loaders** – The ModuleLoader interface defines the set of methods required to load a specific type of library into the OTM model.  Module loader implementations have been developed for the various versions of supported OTM file formats, as well as legacy XML schemas and built-in libraries.
+* **Module Loaders** – The `ModuleLoader` interface defines the set of methods required to load a specific type of library into the OTM model.  Module loader implementations have been developed for the various versions of supported OTM file formats, as well as legacy XML schemas and built-in libraries.
 
 *[Back To Top](#)*
 
@@ -91,13 +91,13 @@ The repository subsystem allows the compiler to interact with local and remote O
 
 The principle component classes of the repository subsystem are:
 * **Project Manager** – The project manage is the principle component used to load, save, and manage OTM projects and their associated project item contents.
-* **Project** – A project is a collection of project items that are grouped together for working purposes.  Projects should be considered windows or filters onto an OTM TLModel; they are not members of the OTM model per-se, but they can specify groupings of related libraries even if those libraries do not contain any formal dependencies.
+* **Project** – A project is a collection of project items that are grouped together for working purposes.  Projects should be considered windows or filters onto an OTM `TLModel`; they are not members of the OTM model per-se, but they can specify groupings of related libraries even if those libraries do not contain any formal dependencies.
 * **Project Item** – Project items are wrappers for OTM libraries (and XSD libraries) that provide an indication of where the item is stored.  Additionally, project items contain a state that indicates how the item is managed within the OTM environment.  The valid project item states are:
     * *Unmanaged* – The library is not managed in an OTM repository, but is stored directly on the local file system.
     * *Managed Unlocked* – The library is managed by a remote OTM repository and is not locked for editing.
     * *Managed Locked* – The library is managed by a remote OTM repository and is locked for editing (typically by another user).
     * *Managed Work-In-Process* – The library is managed by a remote OTM repository and is locked for editing by the current user in the local work environment.
-* **Repository Item** – Repository items are project items that are managed by a remote OTM repository.  Repository items cannot, by definition, be assigned the ‘Unmanaged’ project item state.
+* **Repository Item** – Repository items are project items that are managed by a remote OTM repository.  Repository items cannot, by definition, be assigned the *Unmanaged* project item state.
 * **Repository** – Provides access to OTM libraries that are managed in the local OTM repository or a remote repository.  The operations that are supported for OTM repositories include:
     * *List Namespaces* – A number of methods exist for returning the namespaces that are known and managed by the repository.
     * *List Items* – Lists all repository items assigned to a particular namespace
@@ -121,11 +121,11 @@ The principle component classes of the repository subsystem are:
 *[Back To Top](#)*
 
 ### Integrity-Checker (IC) Subsystem
-The integrity-checker (IC) subsystem is an optional set of routines intended to protect the integrity of an OTM model during editing in an interactive application environment.  The IC routines are implemented as event listeners that respond to model events, making updates to the model when necessary.  In usage scenarios where the OTM model is not being edited (e.g. command-line or maven build invocations), the IC functions can be omitted by simply not registering the listener with the TLModel instance.
+The integrity-checker (IC) subsystem is an optional set of routines intended to protect the integrity of an OTM model during editing in an interactive application environment.  The IC routines are implemented as event listeners that respond to model events, making updates to the model when necessary.  In usage scenarios where the OTM model is not being edited (e.g. command-line or maven build invocations), the IC functions can be omitted by simply not registering the listener with the `TLModel` instance.
 
 The integrity-checker listeners include the following functions:
 * **Context Management Functions**
-    * *Context Changed/Deleted* – When a TLContext is modified or deleted from a library, the contents of that library are scanned for referenced to that context.  If any are found, the references are modified or deleted as required.
+    * *Context Changed/Deleted* – When a `TLContext` is modified or deleted from a library, the contents of that library are scanned for referenced to that context.  If any are found, the references are modified or deleted as required.
     * *Library Member Added* – When a new member is added to a library, its examples and equivalents are scanned.  If they refer to a context that does not yet exist in the library, a new context is added automatically.
     * *Context Referrer Added/Changed* – Same as the ‘Library Member Added’ function, but focused on lower-level model components (e.g. examples and equivalents).
 * **Entity Removal** – When a library or individual named entity is removed from the model, references to that entity (or all contained entities, in the case of al library) are deleted from the remainder of the model.
@@ -159,7 +159,7 @@ As mentioned in the previous section, each code generator that is implemented fo
 
 ![Figure 9: Task Subsystem Class Design](https://github.com/OpenTravel/OTM-DE-Docs/blob/master/wiki-images/otm-de-compiler/dg-figure9.png)
 
-As shown in Figure 9 above, the class design of the task subsystem is relatively straightforward.  The task options interface(s) provide information about the various compiler options that are available, and the task itself orchestrates the execution of the required code generator(s).  To assist with standardizing the loading and validation of the OTM model, the AbstractCompilerTask class has been provided.
+As shown in Figure 9 above, the class design of the task subsystem is relatively straightforward.  The task options interface(s) provide information about the various compiler options that are available, and the task itself orchestrates the execution of the required code generator(s).  To assist with standardizing the loading and validation of the OTM model, the `AbstractCompilerTask` class has been provided.
 
 *[Back To Top](#)*
 
