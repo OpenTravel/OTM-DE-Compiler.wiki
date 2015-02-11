@@ -1,4 +1,4 @@
-* **[wiki Home](Home)
+* **[Wiki Home](Home)**
     * [Introduction](#introduction)
     * [Project Goals](#project-goals)
     * [Organization](#organization)
