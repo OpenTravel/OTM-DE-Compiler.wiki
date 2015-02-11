@@ -1,10 +1,4 @@
 # Welcome to the OTM-DE-Compiler wiki!
-
-* **[Introduction](#introduction)**
-    * [Project Goals](#project-goals)
-    * [Organization](#organization)
-* **[License](License)**
-
 ## Introduction
 The OpenTravel Model Development Environment (OTM-DE) was originally developed as an open-source tool that would automate and standardize a number of patterns for XML schemas that were defined by the [OpenTravel Alliance](http://www.opentravel.org) Architecture Working Group (AWG) as part of the OTA2.0 project.  Rather than focusing on patterns that were friendly to schema designers, the OTA2.0 standards chose to look at how those patterns manifested themselves to Java and .NET developers though data bindings such as JAXB.  The OTM-DE application and source code were released by OpenTravel in early 2014 under an open source license.  
 
