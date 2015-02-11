@@ -2,6 +2,9 @@ The OTM meta-model is an information model for all data and relationships that m
 
 ![Figure 2:  Structure of the OTM Meta-Model](https://github.com/OpenTravel/OTM-DE-Docs/blob/master/wiki-images/otm-de-compiler/dg-figure2.png)
 
+* [OTM Model Entities](The-OTM-Meta-Model#otm-model-entities)
+* [Cross-Cutting Behaviors](The-OTM-Meta-Model#cross-cutting-behaviors)
+
 ## OTM Model Entities
 The following items provide a brief description of each model component depicted in the above figure:
 * **TLModel** – Container that encapsulates all namespaces and libraries within a single self-contained OTM universe.  Cross-library references are common (and encouraged) within an OTM model, but references between objects contained in separate model instances are not allowed.  Every new model instance is pre-populated with the available built-in libraries.
@@ -35,6 +38,7 @@ The following items provide a brief description of each model component depicted
 * **TLService** – A service is a container for operations (see TLOperation).  Only one of a service can be created within a single TLLibrary instance.
 * **TLOperation** – Operations define the individual functions that are exposed by a service.  Each operation can declare a request, response, and notification facet.  None of the operation facets should be interpreted as inheriting from one another.
 
+*[Back to Top](#)*
 
 ## Cross-Cutting Behaviors
 In addition to the components already described, a number of interfaces in the OTM meta-model define cross-cutting behaviors for various model entities.  These behaviors include:
@@ -50,3 +54,4 @@ The following table describes which of the above behaviors are assigned to each 
 ![Table 1: Cross-Cutting Behaviors of OTM Model Entities](https://github.com/OpenTravel/OTM-DE-Docs/blob/master/wiki-images/otm-de-compiler/dg-table1.png)
 
 *Next Topic: [Compiler Subsystems](Compiler-Subsystems)*
+*[Back to Top](#)*
