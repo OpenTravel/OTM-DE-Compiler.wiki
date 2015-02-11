@@ -1,7 +1,7 @@
 * **[Wiki Home](Home)**
-    * [Introduction](#introduction)
-    * [Project Goals](#project-goals)
-    * [Organization](#organization)
+    * [Introduction](Home#introduction)
+    * [Project Goals](Home#project-goals)
+    * [Organization](Home#organization)
 * **[User Documentation](User-Documentation)**
 * **[Developer Documentation](Developer-Documentation)**
     * [Functional Components](Functional-Components)
