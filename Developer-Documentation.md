@@ -1,0 +1,12 @@
+The developer documentation section of this wiki is intended for individuals who will be editing the source code of the OTM-DE compiler.
+
+The technical skills required for contributors includes (but may not be limited to):
+* Java and J2EE development
+* XML Schema development
+* Maven build automation and plugin development
+* Spring (core and application contexts)
+* JAXB (including XJB code generation)
+* REST web services (JAX-RS 1.1 using Jersey framework)
+* JSP web page development (for the OTM repository web console)
+
+## Developer Topics
