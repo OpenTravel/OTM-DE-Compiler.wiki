@@ -9,4 +9,9 @@ The technical skills required for contributors includes (but may not be limited 
 * REST web services (JAX-RS 1.1 using Jersey framework)
 * JSP web page development (for the OTM repository web console)
 
-## Developer Topics
+### Developer Topics
+* [Functional Overview](Functional-Overview)
+* [Build Instructions](Build-Instructions)
+* [Workspace Setup](Workspace-Setup)
+* [Contribution Procedures](Contribution-Procedures)
+* [Extending the Compiler](Extending-the-Compiler)
