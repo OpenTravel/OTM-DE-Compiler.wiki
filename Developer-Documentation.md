@@ -12,6 +12,7 @@ The technical skills required for contributors includes (but may not be limited 
 ### Developer Topics
 * [Functional Overview](Functional-Overview)
 * [Command-Line Build Instructions](Command-Line-Build-Instructions)
-* [Eclipse-Workspace Setup](Eclipse-Workspace-Setup)
+* [Eclipse Installation](Eclipse-Installation)
+* [Eclipse Workspace Setup](Eclipse-Workspace-Setup)
 * [Contribution Procedures](Contribution-Procedures)
 * [Extending the Compiler](Extending-the-Compiler)
