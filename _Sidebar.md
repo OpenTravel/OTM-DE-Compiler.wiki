@@ -7,7 +7,7 @@
     * [Command-Line Interface](Command-Line-Interface)
 * **[Developer Documentation](Developer-Documentation)**
     * [Functional Overview](Functional-Overview)
-    * [Build Instructions](Build-Instructions)
+    * [Command-Line Build Instructions](Command-Line-Build-Instructions)
     * [Workspace Setup](Workspace-Setup)
     * [Contribution Procedures](Contribution-Procedures)
     * [Extending the Compiler](Extending-the-Compiler)
