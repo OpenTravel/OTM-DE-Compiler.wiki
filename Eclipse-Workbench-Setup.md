@@ -1,6 +1,3 @@
-Developers and contributors to the OTM-DE compiler project will need to setup and configure an Eclipse workspace.  This page describes the configuration of the Eclipse workbench, as well as the steps required to import the compiler projects into an Eclipse workspace.
-
-###Eclipse Workbench Setup
 Contributors to the OTM-DE are working as part of an open source effort on behalf of the OpenTravel Alliance.  For this reason, it is important for the appropriate copyright headers and formatting conventions to be setup for their Eclipse workspace.  Generally speaking, OTM-DE contributors should use a different Eclipse workspace for OTM development than they use for other projects.
 
 Follow these steps to properly setup and configure your Eclipse application and workspace:
@@ -32,3 +29,10 @@ Follow these steps to properly setup and configure your Eclipse application and 
     1. Ensure the check box next to your new JRE's name is checked.
     1. Click the `Ok` button to save your changes.
 
+1. Install and configure the correct Maven version
+    1. Ensure that Maven 3.0.5 is installed on your system (this should have been done in order to run a command-line build of the OTM compiler)
+    1. Open the Preferences dialog and navigate to `Maven -> Installations`
+    1. Click the `Add...` button and select the directory where your Maven installation is located
+    1. Ensure that the `External` installation type is selected and click `Finish`.
+    1. Check the check box next to your Maven 3.0.5 installation
+    1. Click the `Ok` button to save your changes.
