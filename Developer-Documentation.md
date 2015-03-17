@@ -11,7 +11,7 @@ The technical skills required for contributors includes (but may not be limited 
 
 ### Developer Topics
 * [Functional Overview](Functional-Overview)
-* [Build Instructions](Build-Instructions)
+* [Command-Line Build Instructions](Command-Line-Build-Instructions)
 * [Workspace Setup](Workspace-Setup)
 * [Contribution Procedures](Contribution-Procedures)
 * [Extending the Compiler](Extending-the-Compiler)
