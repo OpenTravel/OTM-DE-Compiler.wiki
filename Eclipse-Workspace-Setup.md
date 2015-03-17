@@ -4,6 +4,7 @@ Developers and contributors to the OTM-DE compiler project will need to setup an
 Contributors to the OTM-DE are working as part of an open source effort on behalf of the OpenTravel Alliance.  For this reason, it is important for the appropriate copyright headers and formatting conventions to be setup for their Eclipse workspace.  Generally speaking, OTM-DE contributors should use a different Eclipse workspace for OTM development than they use for other projects.
 
 Follow these steps to properly setup and configure your Eclipse application and workspace:
+
 1. Download and unzip Eclipse Luna, IDE for Java EE Developers.
 1. Open the Eclipse application and select a new empty directory for the workspace location.
 1. Adjust your perspectives and window layouts to your personal preferences.
