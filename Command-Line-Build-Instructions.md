@@ -8,7 +8,7 @@ The command-line build instructions for the OTM-DE compiler are relatively strai
 ###Command-Line Build Instructions
 If you have not already done so, clone the OTM-DE-Compiler repository to your local system.  Then build using the following commands:
 
-`$> cd <OTM-DE-Compiler Root Directory>`
-
-`$> mvn clean install`
+> `$> cd <OTM-DE-Compiler Root Directory>`
+>
+> `$> mvn clean install`
 
