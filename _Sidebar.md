@@ -12,4 +12,5 @@
     * [Eclipse Workspace Setup](Eclipse-Workspace-Setup)
     * [Contribution Procedures](Contribution-Procedures)
     * [Extending the Compiler](Extending-the-Compiler)
+    * [OTM Language Specification](https://github.com/OpenTravel/OTM-DE-Docs/blob/master/OpenTravel-2-0.Documentation/OTM-DE_Reference_LanguageSpecification.pdf)
 * **[License](License)**
