@@ -5,6 +5,7 @@
 * **[User Documentation](User-Documentation)**
     * [Maven Plugin](Maven-Plugin)
     * [Command-Line Interface](Command-Line-Interface)
+    * [OTM Repository Administration Guide](https://github.com/OpenTravel/OTM-DE-Docs/blob/master/OpenTravel-2-0.Documentation/OTM-DE_RepositoryInstall_AdminGuide.pdf)
 * **[Developer Documentation](Developer-Documentation)**
     * [Functional Overview](Functional-Overview)
     * [Command-Line Build Instructions](Command-Line-Build-Instructions)
