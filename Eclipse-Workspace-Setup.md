@@ -1,6 +1,6 @@
 Follow these steps to setup the OTM-DE compiler projects in your Eclipse workspace:
 
-**Import Maven Projects Into Eclipse**
+###Import Maven Projects Into Eclipse
 
 1. If you have not already done so, perform the tasks described in these sections:
     1. [Eclipse Installation](Eclipse-Installation)
