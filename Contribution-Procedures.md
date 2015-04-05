@@ -1,10 +1,11 @@
 This page describes the procedures to follow for developers who contribute code to the OTM-DE-Compiler project.  These procedures assume that contributors are familiar with the Git command-line interface.  Please review the [Git Tutorials](https://www.atlassian.com/git/tutorials/) prior to developing or submitting code for this project.
 
-The development process for contributors includes three primary procedures for developing and submitting new code:
+The development process includes four primary procedures for developing and submitting new code:
 
 1. [Creating a Development Branch](#creating-a-development-branch)
 1. [Incorporating Changes From Others](#incorporating-changes-from-others)
 1. [Submitting Contributions](#submitting-contributions)
+1. [Integrating New Contributions](#integrating-new-contributions) _(Contribution Managers only)_
 
 The OTM-DE-Compiler GitHub project contains two common branches that are shared by all developers:
 
@@ -58,4 +59,21 @@ While developing code on their local development branches, contributors will occ
 
 
 ###Submitting Contributions
-Once the development of a new bug fix or feature is complete, development branches are pushed to the GitHub repository where they are reviewed and integrated into the `master` branch via the GitHub pull request process.
+Once the development of a new bug fix or feature is complete, development branches are pushed to the GitHub repository where they are reviewed and integrated into the `master` branch via the GitHub pull request process.  This is accomplished with the following steps:
+
+1. Push your tracking branch to GitHub by running the following command.  DO NOT MERGE YOUR CODE DIRECTLY ONTO THE MASTER BRANCH.
+> `$ git push origin <branch-name>`
+
+1. Login to GitHub and create a pull request for the branch that you just pushed
+    * Select the Pull Requests tab on the right side of the page
+    * Click the `New Pull Request` button
+    * Select the tracking branch that you just pushed to GitHub
+    * On the Comparing Changes screen, click the `Create Pull Request` button
+    * Be sure to enter a detailed description of the changes before creating the pull request.
+	
+1. Ensure that the pull request contains a notice that "This pull request can be automatically merged."  If it does not, you must merge all changes from `master` into your local tracking branch and re-push your tracking branch to GitHub.
+
+1. Contact one of the Contribution Managers to let them know that your code is ready for review and integration into the `master` branch.
+
+
+###Integrating New Contributions
