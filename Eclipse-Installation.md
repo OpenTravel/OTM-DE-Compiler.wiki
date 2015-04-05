@@ -23,16 +23,16 @@ Follow these steps to properly setup and configure your Eclipse application and 
 
 1. Ensure the correct JDK version is installed
     1. Open the Preferences dialog and navigate to `Java -> Installed JREs`
-    1. Ensure that installed JDK is either version 1.6.x or 1.7.x (also make sure it is a JDK - not a JRE)
+    1. Ensure that installed JDK is version 1.7 (also make sure it is a JDK - not a JRE)
     1. If necessary, download and install the correct JDK version on your system
     1. Once the correct JDK version is installed, add it to Eclipse by clicking the `Add...` button in the `Installed JREs` preferences and selecting the directory where the JDK was installed on your system
     1. Ensure the check box next to your new JRE's name is checked.
     1. Click the `Ok` button to save your changes.
 
 1. Install and configure the correct Maven version
-    1. Ensure that Maven 3.0.5 is installed on your system (this should have been done in order to run a command-line build of the OTM compiler)
+    1. Ensure that Maven 3.2.x is installed on your system (this should have been done in order to run a command-line build of the OTM compiler)
     1. Open the Preferences dialog and navigate to `Maven -> Installations`
     1. Click the `Add...` button and select the directory where your Maven installation is located
     1. Ensure that the `External` installation type is selected and click `Finish`.
-    1. Check the check box next to your Maven 3.0.5 installation
+    1. Check the check box next to your Maven 3.2.x installation
     1. Click the `Ok` button to save your changes.
