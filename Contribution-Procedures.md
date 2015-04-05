@@ -27,8 +27,35 @@ Generally speaking, branch names should follow the convention `<userid>-<feature
 Note that prior to creating and checking out a new development branch, contributors must either commit or stash all local changes in their workspace.  See the Git Tutorial for more information on [committing](http://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository) and/or [stashing](http://git-scm.com/book/en/v1/Git-Tools-Stashing) local changes.
 
 ###Incorporating Changes From Others
-Once the development of a new bug fix or feature is complete, development branches are pushed to the GitHub repository where they are reviewed and integrated into the `master` branch via the GitHub pull request process.
+While developing code on their local development branches, contributors will occasionally need to merge code from the `master` branch into their local branch(es) to incorporate changes submitted by other contributors.  Merging new code from the `master` branch can be accomplished with the following steps:
+
+1. Commit all local changes on your local tracking branch by running:
+> `$ git commit -m "your comments here..."`
+	
+1. Run the following commands:
+> `$ git checkout master`
+>
+> `$ git pull origin`
+>
+> `$ git checkout <tracking branch name>`
+>
+> `$ git merge master`
+
+1. If any merge conflicts exist, resolve them using a Git merge tool (e.g. [Meld](http://meldmerge.org/))
+
+1. For each file with a merge conflict run...
+> `$ git add <filename>`
+
+1. Run the command-line build to ensure there are no compilation or test failures.
+> `$ mvn clean install`
+	
+1. Make any changes that are required to address compilation and/or test failures and re-run the command-line build until it runs clean.
+
+1. Commit all changes merged from the master branch:
+> `$ git add -A .`
+>
+> `$ git commit -m "Rebased code from master branch."`
+
 
 ###Submitting Contributions
-
-
+Once the development of a new bug fix or feature is complete, development branches are pushed to the GitHub repository where they are reviewed and integrated into the `master` branch via the GitHub pull request process.
