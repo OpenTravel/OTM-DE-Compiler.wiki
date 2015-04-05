@@ -77,3 +77,16 @@ Once the development of a new bug fix or feature is complete, development branch
 
 
 ###Integrating New Contributions
+When new pull requests are submitted, it is the responsibility of the Contribution Manager to review the changes and integrate them into the `master` branch.
+
+1. Ensure that the pull request can be automatically merged.  If not, the Contribution Manager (or the submitting Contributor) must checkout the tracking branch locally and merge all changes from the 'master' branch prior to proceding.  See [Incorporating Changes From Others](#incorporating-changes-from-others) for more details.
+	
+1. Review the changes to ensure that they are well-formed, and that they address the stated intent of the change(s) being submitted.  If necessary, recommend changes to the originator by adding comments to the pull request.
+
+1. Checkout the tracking branch locally and run a maven command-line build to ensure that all tests run green.
+
+1. Add the milestone for the next product release to the pull request.
+
+1. Click the `Merge Pull Request` button to merge the changes into the `master` branch.
+
+1. Close the pull request by clicking the `Close Pull Request` button at the bottom of the pull request page.
